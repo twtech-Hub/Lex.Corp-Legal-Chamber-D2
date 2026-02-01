@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Help & FAQ | Lex Corporate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lex: {
+                            green: '#059669', // Emerald 600
+                            dark: '#1e293b',  // Slate 800
+                            light: '#f8fafc', // Slate 50
+                            gray: '#64748b',  // Slate 500
+                            border: '#e2e8f0' // Slate 200
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Glass Nav */
+        .glass-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(226, 232, 240, 0.8); }
+        
+        /* Accordion Animation */
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] summary ~ * { animation: sweep .3s ease-in-out; }
+        @keyframes sweep { 0% {opacity: 0; transform: translateY(-10px)} 100% {opacity: 1; transform: translateY(0)} }
+        
+        /* Category Hover */
+        .cat-card:hover { border-color: #059669; transform: translateY(-2px); }
+    </style>
+</head>
+<body class="font-sans text-lex-dark bg-white antialiased">
+
+    <div class="bg-lex-dark text-white text-xs font-medium py-2.5 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex gap-6">
+                <span><i class="fa-solid fa-phone mr-2 text-lex-green"></i> +880 1711 000 000</span>
+                <span class="hidden md:inline"><i class="fa-solid fa-clock mr-2 text-lex-green"></i> Sun-Thu: 9am - 6pm</span>
+            </div>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-lex-green transition">Client Login</a>
+                <span class="text-gray-600">|</span>
+                <a href="#" class="hover:text-lex-green transition">Pay Bill</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="sticky top-0 z-50 transition-all duration-300 bg-white" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-2xl font-bold tracking-tight">
+                <div class="w-8 h-8 bg-lex-green rounded-lg flex items-center justify-center text-white text-sm">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <span>LEX<span class="text-lex-green">.</span>CORP</span>
+            </a>
+
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-semibold text-lex-gray">
+                <li><a href="index.html" class="hover:text-lex-green transition">Home</a></li>
+                <li><a href="about.html" class="hover:text-lex-green transition">About</a></li>
+                <li><a href="services.html" class="hover:text-lex-green transition">Services</a></li>
+                <li><a href="attorneys.html" class="hover:text-lex-green transition">Team</a></li>
+                <li><a href="blog.html" class="hover:text-lex-green transition">Insights</a></li>
+                <li><a href="faq.html" class="text-lex-green">FAQ</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-flex items-center justify-center px-6 py-2.5 border border-lex-border text-sm font-bold rounded-full hover:border-lex-green hover:text-lex-green transition">
+                    Contact
+                </a>
+                <a href="contact.html" class="inline-flex items-center justify-center px-6 py-2.5 bg-lex-green text-white text-sm font-bold rounded-full hover:bg-emerald-700 transition shadow-lg shadow-emerald-100">
+                    Book Consultation
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative py-24 px-6 bg-lex-light text-center">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6">How can we help you?</h1>
+            <p class="text-lex-gray mb-10">Search our knowledge base for answers on procedures, fees, and legal terms.</p>
+            
+            <div class="relative group">
+                <input type="text" id="help-search" placeholder="Search e.g., 'Trade License Fee' or 'Divorce'" class="w-full p-5 pl-14 rounded-2xl shadow-soft border border-lex-border focus:border-lex-green focus:ring-2 focus:ring-lex-green/20 outline-none text-slate-700 font-medium transition" onkeyup="globalSearch()">
+                <i class="fa-solid fa-magnifying-glass absolute left-5 top-5 text-gray-400 text-lg"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-12 px-6 bg-white border-b border-lex-border">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+            <button onclick="filterCategory('corporate')" class="cat-card p-6 rounded-2xl border border-lex-border bg-white text-left transition group">
+                <div class="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <h4 class="font-bold text-slate-900">Corporate</h4>
+                <p class="text-xs text-gray-500 mt-1">RJSC, TIN, Trade Lic.</p>
+            </button>
+            <button onclick="filterCategory('property')" class="cat-card p-6 rounded-2xl border border-lex-border bg-white text-left transition group">
+                <div class="w-10 h-10 bg-emerald-50 text-lex-green rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-house"></i>
+                </div>
+                <h4 class="font-bold text-slate-900">Property</h4>
+                <p class="text-xs text-gray-500 mt-1">Deeds, Mutation</p>
+            </button>
+            <button onclick="filterCategory('family')" class="cat-card p-6 rounded-2xl border border-lex-border bg-white text-left transition group">
+                <div class="w-10 h-10 bg-purple-50 text-purple-600 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-user-group"></i>
+                </div>
+                <h4 class="font-bold text-slate-900">Family</h4>
+                <p class="text-xs text-gray-500 mt-1">Divorce, Custody</p>
+            </button>
+            <button onclick="filterCategory('billing')" class="cat-card p-6 rounded-2xl border border-lex-border bg-white text-left transition group">
+                <div class="w-10 h-10 bg-orange-50 text-orange-600 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-credit-card"></i>
+                </div>
+                <h4 class="font-bold text-slate-900">Fees & Billing</h4>
+                <p class="text-xs text-gray-500 mt-1">Retainers, Costs</p>
+            </button>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-white">
+        <div class="max-w-4xl mx-auto space-y-6" id="faq-container">
+            
+            <details class="group bg-white p-6 rounded-2xl border border-lex-border cursor-pointer open:border-lex-green open:ring-1 ring-lex-green/20 faq-item corporate">
+                <summary class="flex justify-between items-center font-bold text-slate-800 text-lg">
+                    How long does it take to register a company?
+                    <span class="bg-lex-light text-lex-gray px-2 py-1 rounded text-xs ml-4 group-open:hidden">+</span>
+                    <span class="bg-lex-green text-white px-2 py-1 rounded text-xs ml-4 hidden group-open:block">-</span>
+                </summary>
+                <div class="mt-4 text-slate-600 leading-relaxed pl-4 border-l-2 border-lex-green/20">
+                    <p class="mb-4">Once we have all documents (NID, Photos, Proposed Name), RJSC registration typically takes <strong>5-7 working days</strong>. Name clearance takes 1-2 days.</p>
+                    <div class="flex gap-4 text-xs font-bold text-gray-400">
+                        <button class="hover:text-lex-green transition"><i class="fa-regular fa-thumbs-up"></i> Helpful</button>
+                        <button class="hover:text-red-500 transition"><i class="fa-regular fa-thumbs-down"></i> Not Helpful</button>
+                    </div>
+                </div>
+            </details>
+
+            <details class="group bg-white p-6 rounded-2xl border border-lex-border cursor-pointer open:border-lex-green open:ring-1 ring-lex-green/20 faq-item property">
+                <summary class="flex justify-between items-center font-bold text-slate-800 text-lg">
+                    What is "Mutation" (Namjari) and why do I need it?
+                    <span class="bg-lex-light text-lex-gray px-2 py-1 rounded text-xs ml-4 group-open:hidden">+</span>
+                    <span class="bg-lex-green text-white px-2 py-1 rounded text-xs ml-4 hidden group-open:block">-</span>
+                </summary>
+                <div class="mt-4 text-slate-600 leading-relaxed pl-4 border-l-2 border-lex-green/20">
+                    <p class="mb-4">Mutation is the process of updating the government's Record of Rights (Khatian) to replace the previous owner's name with yours. Without Mutation, you cannot pay land tax or legally sell the property later.</p>
+                    <div class="flex gap-4 text-xs font-bold text-gray-400">
+                        <button class="hover:text-lex-green transition"><i class="fa-regular fa-thumbs-up"></i> Helpful</button>
+                        <button class="hover:text-red-500 transition"><i class="fa-regular fa-thumbs-down"></i> Not Helpful</button>
+                    </div>
+                </div>
+            </details>
+
+            <details class="group bg-white p-6 rounded-2xl border border-lex-border cursor-pointer open:border-lex-green open:ring-1 ring-lex-green/20 faq-item family">
+                <summary class="flex justify-between items-center font-bold text-slate-800 text-lg">
+                    How is child custody decided in Bangladesh?
+                    <span class="bg-lex-light text-lex-gray px-2 py-1 rounded text-xs ml-4 group-open:hidden">+</span>
+                    <span class="bg-lex-green text-white px-2 py-1 rounded text-xs ml-4 hidden group-open:block">-</span>
+                </summary>
+                <div class="mt-4 text-slate-600 leading-relaxed pl-4 border-l-2 border-lex-green/20">
+                    <p class="mb-4">Under Muslim Family Law, the mother generally has custody rights (Hizanat) of a son until age 7 and a daughter until puberty. However, the Family Court makes the final decision based on the "welfare of the child."</p>
+                    <div class="flex gap-4 text-xs font-bold text-gray-400">
+                        <button class="hover:text-lex-green transition"><i class="fa-regular fa-thumbs-up"></i> Helpful</button>
+                        <button class="hover:text-red-500 transition"><i class="fa-regular fa-thumbs-down"></i> Not Helpful</button>
+                    </div>
+                </div>
+            </details>
+
+            <details class="group bg-white p-6 rounded-2xl border border-lex-border cursor-pointer open:border-lex-green open:ring-1 ring-lex-green/20 faq-item billing">
+                <summary class="flex justify-between items-center font-bold text-slate-800 text-lg">
+                    Do I have to pay the full fee upfront?
+                    <span class="bg-lex-light text-lex-gray px-2 py-1 rounded text-xs ml-4 group-open:hidden">+</span>
+                    <span class="bg-lex-green text-white px-2 py-1 rounded text-xs ml-4 hidden group-open:block">-</span>
+                </summary>
+                <div class="mt-4 text-slate-600 leading-relaxed pl-4 border-l-2 border-lex-green/20">
+                    <p class="mb-4">No. For most services, we take a 50% advance to start the work (drafting/filing), and the remaining 50% is due upon completion or delivery of documents.</p>
+                    <div class="flex gap-4 text-xs font-bold text-gray-400">
+                        <button class="hover:text-lex-green transition"><i class="fa-regular fa-thumbs-up"></i> Helpful</button>
+                        <button class="hover:text-red-500 transition"><i class="fa-regular fa-thumbs-down"></i> Not Helpful</button>
+                    </div>
+                </div>
+            </details>
+
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-lex-light border-t border-lex-border">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-slate-900 mb-2">Legal Dictionary</h2>
+            <p class="text-lex-gray mb-10">Common legal terms used in Bangladeshi courts, explained simply.</p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="glossary-grid">
+                <div class="bg-white p-6 rounded-xl border border-lex-border hover:border-lex-green transition glossary-item" data-term="Am-Moktar">
+                    <h4 class="font-bold text-slate-900 text-lg mb-2">Am-Moktar</h4>
+                    <p class="text-sm text-slate-500">Power of Attorney. A legal document giving someone else the authority to act on your behalf regarding property or legal matters.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-lex-border hover:border-lex-green transition glossary-item" data-term="Bainanama">
+                    <h4 class="font-bold text-slate-900 text-lg mb-2">Bainanama</h4>
+                    <p class="text-sm text-slate-500">Agreement for Sale. A preliminary contract where a buyer pays an advance to the seller to book a property.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-lex-border hover:border-lex-green transition glossary-item" data-term="Decree">
+                    <h4 class="font-bold text-slate-900 text-lg mb-2">Decree (Dikri)</h4>
+                    <p class="text-sm text-slate-500">The final judgment or order of a court in a civil case, determining the rights of the parties involved.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-lex-border hover:border-lex-green transition glossary-item" data-term="Khatian">
+                    <h4 class="font-bold text-slate-900 text-lg mb-2">Khatian</h4>
+                    <p class="text-sm text-slate-500">Record of Rights. A government document identifying land ownership, area, and location (CS, SA, RS, BS).</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-lex-border hover:border-lex-green transition glossary-item" data-term="TIN">
+                    <h4 class="font-bold text-slate-900 text-lg mb-2">TIN</h4>
+                    <p class="text-sm text-slate-500">Tax Identification Number. A unique number required for paying taxes, opening bank accounts, and buying land.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-lex-border hover:border-lex-green transition glossary-item" data-term="Mouza">
+                    <h4 class="font-bold text-slate-900 text-lg mb-2">Mouza</h4>
+                    <p class="text-sm text-slate-500">A specific administrative district for land revenue collection. Every land deed refers to a specific Mouza map.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 text-center">
+        <h2 class="text-3xl font-bold text-slate-900 mb-6">Still have questions?</h2>
+        <p class="text-lex-gray mb-10">Our clerks are available on WhatsApp to answer quick queries.</p>
+        <div class="flex justify-center gap-4">
+            <a href="contact.html" class="px-8 py-3 bg-lex-green text-white font-bold rounded-full hover:bg-emerald-700 transition shadow-lg">
+                Chat on WhatsApp
+            </a>
+            <a href="contact.html" class="px-8 py-3 border border-lex-border text-slate-700 font-bold rounded-full hover:border-lex-green transition">
+                Send Email
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-lex-dark text-white pt-20 pb-10 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 text-2xl font-bold mb-6">
+                    <div class="w-8 h-8 bg-lex-green rounded-lg flex items-center justify-center text-white text-sm">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <span>LEX<span class="text-lex-green">.</span>CORP</span>
+                </a>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                    Simplifying legal complexities for businesses and individuals in Bangladesh.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6">Services</h4>
+                <ul class="space-y-3 text-sm text-slate-400">
+                    <li><a href="#" class="hover:text-lex-green transition">Corporate Law</a></li>
+                    <li><a href="#" class="hover:text-lex-green transition">Land Verification</a></li>
+                    <li><a href="#" class="hover:text-lex-green transition">Family Law</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6">Company</h4>
+                <ul class="space-y-3 text-sm text-slate-400">
+                    <li><a href="about.html" class="hover:text-lex-green transition">About Us</a></li>
+                    <li><a href="attorneys.html" class="hover:text-lex-green transition">Attorneys</a></li>
+                    <li><a href="contact.html" class="hover:text-lex-green transition">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6">Locate Us</h4>
+                <ul class="space-y-4 text-sm text-slate-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-lex-green"></i>
+                        <span>Level 5, Concord Tower,<br>Gulshan 1, Dhaka 1212</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-phone mt-1 text-lex-green"></i>
+                        <span>+880 1711 000 000</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500">
+            <p>&copy; 2026 Lex Corporate. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Universal Search
+        function globalSearch() {
+            const input = document.getElementById('help-search').value.toLowerCase();
+            
+            // Search FAQs
+            const faqs = document.querySelectorAll('.faq-item');
+            faqs.forEach(item => {
+                const text = item.innerText.toLowerCase();
+                if(text.includes(input)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Search Glossary
+            const terms = document.querySelectorAll('.glossary-item');
+            terms.forEach(item => {
+                const text = item.innerText.toLowerCase();
+                if(text.includes(input)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // 2. Category Filters
+        function filterCategory(cat) {
+            const faqs = document.querySelectorAll('.faq-item');
+            faqs.forEach(item => {
+                if(cat === 'all' || item.classList.contains(cat)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            // Scroll to FAQs
+            document.getElementById('faq-container').scrollIntoView({behavior: 'smooth'});
+        }
+        
+        // 3. Navbar Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('glass-nav', 'py-0');
+                nav.classList.remove('bg-white');
+            } else {
+                nav.classList.remove('glass-nav', 'py-0');
+                nav.classList.add('bg-white');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Insights | Lex Corporate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lex: {
+                            green: '#059669', // Emerald 600
+                            dark: '#1e293b',  // Slate 800
+                            light: '#f8fafc', // Slate 50
+                            gray: '#64748b',  // Slate 500
+                            border: '#e2e8f0' // Slate 200
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Glass Nav */
+        .glass-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(226, 232, 240, 0.8); }
+        
+        /* Filter Button Active */
+        .filter-btn.active { background-color: #059669; color: white; border-color: #059669; }
+        
+        /* Article Hover */
+        .article-card:hover .article-title { color: #059669; }
+        .article-card:hover img { transform: scale(1.05); }
+        .article-img-container { overflow: hidden; }
+        .article-img { transition: transform 0.5s ease; }
+    </style>
+</head>
+<body class="font-sans text-lex-dark bg-white antialiased">
+
+    <div class="bg-lex-dark text-white text-xs font-medium py-2.5 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex gap-6">
+                <span><i class="fa-solid fa-phone mr-2 text-lex-green"></i> +880 1711 000 000</span>
+                <span class="hidden md:inline"><i class="fa-solid fa-clock mr-2 text-lex-green"></i> Sun-Thu: 9am - 6pm</span>
+            </div>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-lex-green transition">Client Login</a>
+                <span class="text-gray-600">|</span>
+                <a href="#" class="hover:text-lex-green transition">Pay Bill</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="sticky top-0 z-50 transition-all duration-300 bg-white" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-2xl font-bold tracking-tight">
+                <div class="w-8 h-8 bg-lex-green rounded-lg flex items-center justify-center text-white text-sm">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <span>LEX<span class="text-lex-green">.</span>CORP</span>
+            </a>
+
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-semibold text-lex-gray">
+                <li><a href="index.html" class="hover:text-lex-green transition">Home</a></li>
+                <li><a href="about.html" class="hover:text-lex-green transition">About</a></li>
+                <li><a href="services.html" class="hover:text-lex-green transition">Services</a></li>
+                <li><a href="attorneys.html" class="hover:text-lex-green transition">Team</a></li>
+                <li><a href="blog.html" class="text-lex-green">Insights</a></li>
+                <li><a href="faq.html" class="hover:text-lex-green transition">FAQ</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-flex items-center justify-center px-6 py-2.5 border border-lex-border text-sm font-bold rounded-full hover:border-lex-green hover:text-lex-green transition">
+                    Contact
+                </a>
+                <a href="contact.html" class="inline-flex items-center justify-center px-6 py-2.5 bg-lex-green text-white text-sm font-bold rounded-full hover:bg-emerald-700 transition shadow-lg shadow-emerald-100">
+                    Book Consultation
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative py-20 px-6 bg-lex-light border-b border-lex-border">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div class="order-2 lg:order-1">
+                <span class="text-lex-green font-bold text-xs uppercase tracking-widest mb-4 block">Featured Analysis</span>
+                <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6 leading-tight hover:text-lex-green transition cursor-pointer">
+                    The New Income Tax Act 2023: What Bangladeshi Startups Need to Know.
+                </h1>
+                <p class="text-lex-gray mb-8 leading-relaxed">
+                    A comprehensive breakdown of the changes in corporate tax rates, withholding tax (AIT), and new compliance requirements for digital businesses in Dhaka.
+                </p>
+                <div class="flex items-center gap-4">
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" class="w-10 h-10 rounded-full border border-white shadow-sm">
+                    <div>
+                        <p class="text-xs font-bold text-slate-900">Rafiqul Islam</p>
+                        <p class="text-[10px] text-gray-500 uppercase">Tax Consultant • 5 min read</p>
+                    </div>
+                </div>
+            </div>
+            <div class="order-1 lg:order-2 relative rounded-2xl overflow-hidden shadow-lg group cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800" class="w-full h-80 object-cover transition duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition"></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="bg-lex-dark text-white py-2 overflow-hidden border-b border-slate-700">
+        <div class="max-w-7xl mx-auto flex items-center px-6">
+            <span class="bg-lex-green px-2 py-0.5 text-[10px] font-bold uppercase rounded mr-4 shrink-0 animate-pulse">Latest</span>
+            <marquee class="text-xs font-medium text-slate-300">
+                • High Court issues new directive on Cyber Security Act bail procedures • Bangladesh Bank updates foreign exchange regulations for freelancers • RJSC digitizes annual return filing process effective immediately • Land Ministry launches online mutation tracking system •
+            </marquee>
+        </div>
+    </div>
+
+    <section class="py-16 px-6 bg-white">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12">
+            
+            <div class="lg:col-span-8">
+                
+                <div class="flex flex-wrap gap-2 mb-10">
+                    <button onclick="filterPosts('all')" class="filter-btn active px-4 py-1.5 rounded-full text-xs font-bold border border-lex-border text-slate-600 hover:border-lex-green transition">All</button>
+                    <button onclick="filterPosts('corporate')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold border border-lex-border text-slate-600 hover:border-lex-green transition">Corporate</button>
+                    <button onclick="filterPosts('property')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold border border-lex-border text-slate-600 hover:border-lex-green transition">Property</button>
+                    <button onclick="filterPosts('family')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold border border-lex-border text-slate-600 hover:border-lex-green transition">Family Law</button>
+                    <button onclick="filterPosts('tech')" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold border border-lex-border text-slate-600 hover:border-lex-green transition">Legal Tech</button>
+                </div>
+
+                <div class="space-y-12" id="article-list">
+                    
+                    <article class="grid md:grid-cols-3 gap-6 items-center article-card cursor-pointer group property" onclick="location.href='#'">
+                        <div class="article-img-container rounded-xl shadow-sm h-48 md:h-full">
+                            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=600" class="article-img w-full h-full object-cover">
+                        </div>
+                        <div class="md:col-span-2">
+                            <span class="text-lex-green text-xs font-bold uppercase mb-2 block">Property Law</span>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3 article-title transition">Buying Land in Dhaka? Avoid These 5 Common Scams.</h3>
+                            <p class="text-slate-500 text-sm mb-4 line-clamp-2">How to verify CS, SA, RS, and BS Khatians before signing the deed. A checklist for first-time land buyers in Bangladesh.</p>
+                            <div class="flex items-center gap-2 text-xs text-slate-400">
+                                <span>Oct 24, 2025</span>
+                                <span>•</span>
+                                <span>8 min read</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="grid md:grid-cols-3 gap-6 items-center article-card cursor-pointer group corporate" onclick="location.href='#'">
+                        <div class="article-img-container rounded-xl shadow-sm h-48 md:h-full">
+                            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=600" class="article-img w-full h-full object-cover">
+                        </div>
+                        <div class="md:col-span-2">
+                            <span class="text-lex-green text-xs font-bold uppercase mb-2 block">Startup Law</span>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3 article-title transition">Raising Investment? Your Term Sheet Explained.</h3>
+                            <p class="text-slate-500 text-sm mb-4 line-clamp-2">Understanding valuation, dilution, and liquidation preference. What Bangladeshi founders need to negotiate with VCs.</p>
+                            <div class="flex items-center gap-2 text-xs text-slate-400">
+                                <span>Sep 15, 2025</span>
+                                <span>•</span>
+                                <span>12 min read</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="grid md:grid-cols-3 gap-6 items-center article-card cursor-pointer group family" onclick="location.href='#'">
+                        <div class="article-img-container rounded-xl shadow-sm h-48 md:h-full">
+                            <img src="https://images.unsplash.com/photo-1623943262334-72202633096b?q=80&w=600" class="article-img w-full h-full object-cover">
+                        </div>
+                        <div class="md:col-span-2">
+                            <span class="text-lex-green text-xs font-bold uppercase mb-2 block">Family Law</span>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3 article-title transition">Divorce Procedures Under Muslim Family Law Ordinance.</h3>
+                            <p class="text-slate-500 text-sm mb-4 line-clamp-2">A step-by-step guide to arbitration councils, notice periods, and dower (Denmohar) settlements in Bangladesh.</p>
+                            <div class="flex items-center gap-2 text-xs text-slate-400">
+                                <span>Aug 30, 2025</span>
+                                <span>•</span>
+                                <span>6 min read</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="grid md:grid-cols-3 gap-6 items-center article-card cursor-pointer group tech" onclick="location.href='#'">
+                        <div class="article-img-container rounded-xl shadow-sm h-48 md:h-full">
+                            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600" class="article-img w-full h-full object-cover">
+                        </div>
+                        <div class="md:col-span-2">
+                            <span class="text-lex-green text-xs font-bold uppercase mb-2 block">Cyber Law</span>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3 article-title transition">Digital Security Act vs Cyber Security Act 2023.</h3>
+                            <p class="text-slate-500 text-sm mb-4 line-clamp-2">Analyzing the key differences and what they mean for journalists and content creators in Bangladesh.</p>
+                            <div class="flex items-center gap-2 text-xs text-slate-400">
+                                <span>Jul 10, 2025</span>
+                                <span>•</span>
+                                <span>10 min read</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+                
+                <div class="mt-12 text-center">
+                    <button class="px-8 py-3 border border-lex-border rounded-full text-sm font-bold text-slate-700 hover:border-lex-green hover:text-lex-green transition">Load More Insights</button>
+                </div>
+
+            </div>
+
+            <div class="lg:col-span-4 space-y-10">
+                
+                <div class="bg-lex-light p-6 rounded-2xl border border-lex-border">
+                    <h4 class="font-bold text-slate-900 mb-4">Search Insights</h4>
+                    <div class="relative">
+                        <input type="text" id="search-input" placeholder="e.g. VAT, Land, Bail..." class="w-full pl-10 pr-4 py-3 bg-white rounded-xl text-sm border-none focus:ring-2 focus:ring-lex-green outline-none shadow-sm" onkeyup="searchPosts()">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-gray-400 text-xs"></i>
+                    </div>
+                </div>
+
+                <div class="bg-lex-green p-8 rounded-2xl text-white text-center shadow-lg shadow-emerald-100">
+                    <i class="fa-regular fa-paper-plane text-3xl mb-4 text-emerald-200"></i>
+                    <h4 class="font-bold text-lg mb-2">Legal Updates Weekly</h4>
+                    <p class="text-xs text-emerald-100 mb-6">Join 5,000+ subscribers. No spam.</p>
+                    <form onsubmit="subscribe(event)" class="space-y-3">
+                        <input type="email" required placeholder="Email Address" class="w-full px-4 py-3 rounded-xl text-slate-900 text-sm focus:outline-none border-none">
+                        <button class="w-full px-4 py-3 bg-slate-900 rounded-xl text-sm font-bold hover:bg-black transition">Subscribe</button>
+                    </form>
+                    <p id="sub-msg" class="hidden text-xs text-emerald-200 mt-2 font-bold">Subscribed Successfully!</p>
+                </div>
+
+                <div class="bg-white border border-lex-border rounded-2xl p-6">
+                    <h4 class="font-bold text-slate-900 mb-6">Trending Now</h4>
+                    <div class="space-y-4">
+                        <a href="#" class="flex gap-4 group">
+                            <span class="text-2xl font-bold text-slate-200 group-hover:text-lex-green transition">01</span>
+                            <div>
+                                <h5 class="text-sm font-bold text-slate-800 group-hover:text-lex-green transition leading-snug">How to get a Trade License in Dhaka North?</h5>
+                                <span class="text-xs text-slate-400">15k Reads</span>
+                            </div>
+                        </a>
+                        <a href="#" class="flex gap-4 group">
+                            <span class="text-2xl font-bold text-slate-200 group-hover:text-lex-green transition">02</span>
+                            <div>
+                                <h5 class="text-sm font-bold text-slate-800 group-hover:text-lex-green transition leading-snug">Cheque Dishonour: New High Court Ruling.</h5>
+                                <span class="text-xs text-slate-400">12k Reads</span>
+                            </div>
+                        </a>
+                        <a href="#" class="flex gap-4 group">
+                            <span class="text-2xl font-bold text-slate-200 group-hover:text-lex-green transition">03</span>
+                            <div>
+                                <h5 class="text-sm font-bold text-slate-800 group-hover:text-lex-green transition leading-snug">BIDA Permission for Foreigners: A Guide.</h5>
+                                <span class="text-xs text-slate-400">8k Reads</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-lex-border rounded-2xl p-6">
+                    <h4 class="font-bold text-slate-900 mb-4">Categories</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="#" class="px-3 py-1 bg-lex-light text-slate-600 text-xs font-bold rounded hover:bg-lex-green hover:text-white transition">Startups</a>
+                        <a href="#" class="px-3 py-1 bg-lex-light text-slate-600 text-xs font-bold rounded hover:bg-lex-green hover:text-white transition">Real Estate</a>
+                        <a href="#" class="px-3 py-1 bg-lex-light text-slate-600 text-xs font-bold rounded hover:bg-lex-green hover:text-white transition">Taxation</a>
+                        <a href="#" class="px-3 py-1 bg-lex-light text-slate-600 text-xs font-bold rounded hover:bg-lex-green hover:text-white transition">Employment</a>
+                        <a href="#" class="px-3 py-1 bg-lex-light text-slate-600 text-xs font-bold rounded hover:bg-lex-green hover:text-white transition">Banking</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-24 px-6 text-center border-t border-lex-border">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold text-slate-900 mb-6">Need legal advice on these topics?</h2>
+            <p class="text-lex-gray mb-10">Our authors are also practicing lawyers. Book a consultation directly with them.</p>
+            <a href="contact.html" class="inline-block px-8 py-3 bg-lex-green text-white font-bold rounded-full hover:bg-emerald-700 transition shadow-lg shadow-emerald-200">
+                Talk to an Expert
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-lex-dark text-white pt-20 pb-10 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 text-2xl font-bold mb-6">
+                    <div class="w-8 h-8 bg-lex-green rounded-lg flex items-center justify-center text-white text-sm">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <span>LEX<span class="text-lex-green">.</span>CORP</span>
+                </a>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                    Simplifying legal complexities for businesses and individuals in Bangladesh.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6">Services</h4>
+                <ul class="space-y-3 text-sm text-slate-400">
+                    <li><a href="#" class="hover:text-lex-green transition">Corporate Law</a></li>
+                    <li><a href="#" class="hover:text-lex-green transition">Land Verification</a></li>
+                    <li><a href="#" class="hover:text-lex-green transition">Family Law</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6">Company</h4>
+                <ul class="space-y-3 text-sm text-slate-400">
+                    <li><a href="about.html" class="hover:text-lex-green transition">About Us</a></li>
+                    <li><a href="attorneys.html" class="hover:text-lex-green transition">Attorneys</a></li>
+                    <li><a href="contact.html" class="hover:text-lex-green transition">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6">Locate Us</h4>
+                <ul class="space-y-4 text-sm text-slate-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-lex-green"></i>
+                        <span>Level 5, Concord Tower,<br>Gulshan 1, Dhaka 1212</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-phone mt-1 text-lex-green"></i>
+                        <span>+880 1711 000 000</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500">
+            <p>&copy; 2026 Lex Corporate. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Filter Logic
+        function filterPosts(cat) {
+            // Buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('text-slate-600', 'border-lex-border');
+            });
+            event.target.classList.add('active');
+            event.target.classList.remove('text-slate-600', 'border-lex-border');
+
+            // Articles
+            const articles = document.querySelectorAll('#article-list > article');
+            articles.forEach(art => {
+                if(cat === 'all' || art.classList.contains(cat)) {
+                    art.style.display = 'grid';
+                } else {
+                    art.style.display = 'none';
+                }
+            });
+        }
+
+        // 2. Search Logic
+        function searchPosts() {
+            const input = document.getElementById('search-input').value.toLowerCase();
+            const articles = document.querySelectorAll('#article-list > article');
+            
+            articles.forEach(art => {
+                const title = art.querySelector('.article-title').innerText.toLowerCase();
+                if(title.includes(input)) {
+                    art.style.display = 'grid';
+                } else {
+                    art.style.display = 'none';
+                }
+            });
+        }
+
+        // 3. Subscribe Logic
+        function subscribe(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const msg = document.getElementById('sub-msg');
+            
+            btn.innerText = "Subscribing...";
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerText = "Joined!";
+                btn.classList.remove('bg-slate-900', 'hover:bg-black');
+                btn.classList.add('bg-emerald-800', 'cursor-default');
+                msg.classList.remove('hidden');
+            }, 1000);
+        }
+        
+        // 4. Navbar Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('glass-nav', 'py-0');
+                nav.classList.remove('bg-white');
+            } else {
+                nav.classList.remove('glass-nav', 'py-0');
+                nav.classList.add('bg-white');
+            }
+        });
+    </script>
+</body>
+</html>
